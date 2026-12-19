@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 6 Diagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F6F1;
+    --ink: #1A1A1A;
+    --muted: #6B6B6B;
+    --line: #DDD8CC;
+    --card: #FFFFFF;
+    --lime: #DCF25A;
+    --aqua: #45F0DF;
+    --pink: #FF6BEA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 1500px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    padding: 64px 72px 56px;
+    display: flex; flex-direction: column;
+  }
+  .kicker {
+    font-size: 18px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); text-align: center;
+  }
+  h1 {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 72px; line-height: 1.05; font-weight: 800; text-transform: uppercase;
+  }
+  .step {
+    margin-top: 48px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--ink); color: var(--bg);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .step small { font-size: 18px; font-weight: 500; color: var(--muted); text-transform: none; letter-spacing: 0; }
+
+  /* 1. endpoints */
+  .endpoints { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+  .ep {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 10px 14px;
+  }
+  .method {
+    font-size: 17px; font-weight: 800; border-radius: 999px; padding: 5px 14px; min-width: 80px; text-align: center;
+  }
+  .GET { background: var(--aqua); }
+  .POST { background: var(--lime); }
+  .PATCH { background: var(--pink); }
+  .ep code { font-family: Consolas, "Courier New", monospace; font-size: 20px; font-weight: 600; }
+  .ep .who { margin-left: auto; font-size: 16px; color: var(--muted); white-space: nowrap; }
+
+  .arrow { text-align: center; font-size: 34px; line-height: 1; margin-top: 18px; color: var(--ink); }
+
+  /* 2. server checks */
+  .server {
+    margin-top: 6px;
+    background: var(--ink); color: var(--bg);
+    border-radius: 24px; padding: 28px 28px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+  }
+  .check { display: flex; flex-direction: column; gap: 8px; }
+  .check b { font-size: 21px; font-weight: 600; line-height: 1.25; }
+  .check span {
+    align-self: flex-start;
+    font-size: 16px; font-weight: 600; color: var(--ink);
+    border-radius: 999px; padding: 3px 10px;
+  }
+
+  /* 3. tables */
+  .tables { margin-top: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .table {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  }
+  .table h3 { font-size: 23px; font-weight: 800; padding: 12px 16px; }
+  .table ul { list-style: none; padding: 10px 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .table li { font-family: Consolas, "Courier New", monospace; font-size: 18px; }
+  .table li em { font-style: normal; font-family: "Poppins", sans-serif; font-size: 14px; color: var(--muted); margin-left: 4px; display: block; }
+
+  .foot {
+    margin-top: auto;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line); padding-top: 22px;
+  }
+  .motto { font-size: 26px; font-weight: 800; text-transform: uppercase; }
+  .motto span { background: var(--lime); padding: 0 8px; border-radius: 8px; }
+  .brand { font-size: 20px; color: var(--muted); font-weight: 500; }
+  .brand b { color: var(--ink); font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="kicker">Fuel Finder · API design</div>
+  <h1>7 endpoints.<br>4 tables.</h1>
+
+  <div class="step"><span class="num">1</span> The app sends <small>a request</small></div>
+  <div class="endpoints">
+    <div class="ep"><span class="method GET">GET</span><code>/stations</code><span class="who">anyone</span></div>
+    <div class="ep"><span class="method POST">POST</span><code>/reports</code><span class="who">riders</span></div>
+    <div class="ep"><span class="method GET">GET</span><code>/stations/:id</code><span class="who">anyone</span></div>
+    <div class="ep"><span class="method POST">POST</span><code>/reports/:id/confirmations</code><span class="who">riders</span></div>
+    <div class="ep"><span class="method PATCH">PATCH</span><code>/admin/reports/:id/hide</code><span class="who">admins</span></div>
+    <div class="ep"><span class="method POST">POST</span><code>/admin/stations</code><span class="who">admins</span></div>
+    <div class="ep"><span class="method PATCH">PATCH</span><code>/admin/stations/:id</code><span class="who">admins</span></div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="step" style="margin-top:4px"><span class="num">2</span> The server checks <small>never trust the phone</small></div>
+  <div class="server" style="margin-top:16px">
+    <div class="check"><b>Who are you?</b><span style="background:var(--aqua)">token · 401</span></div>
+    <div class="check"><b>Are you allowed?</b><span style="background:var(--pink)">role · 403</span></div>
+    <div class="check"><b>Is the input valid?</b><span style="background:var(--lime)">rules · 400</span></div>
+    <div class="check"><b>Seen this report?</b><span style="background:var(--aqua)">save once</span></div>
+    <div class="check"><b>Fresh enough?</b><span style="background:var(--lime)">3h · 30 min</span></div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="step" style="margin-top:4px"><span class="num">3</span> The database stores <small>PostgreSQL on Supabase</small></div>
+  <div class="tables" style="margin-top:16px">
+    <div class="table">
+      <h3 style="background:var(--aqua)">stations</h3>
+      <ul>
+        <li>id</li><li>name</li><li>area</li><li>landmark</li><li>lat · lng</li><li>is_active</li>
+      </ul>
+    </div>
+    <div class="table">
+      <h3 style="background:var(--lime)">reports</h3>
+      <ul>
+        <li>client_report_id<em>unique</em></li><li>station_id<em>→ stations</em></li><li>rider_id<em>→ riders</em></li><li>availability</li><li>reported_at</li><li>hidden_at · by · why</li>
+      </ul>
+    </div>
+    <div class="table">
+      <h3 style="background:var(--pink)">confirmations</h3>
+      <ul>
+        <li>report_id<em>→ reports</em></li><li>rider_id<em>→ riders</em></li><li>created_at</li><li><em style="margin:0">one per rider per report</em></li>
+      </ul>
+    </div>
+    <div class="table">
+      <h3 style="background:var(--aqua)">riders</h3>
+      <ul>
+        <li>id<em>= sign-in id</em></li><li>handle<em>Rider #482</em></li><li>role<em>rider · admin</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="motto">Send it twice. <span>Save it once.</span></div>
+    <div class="brand"><b>Fuel Finder</b> · Week 6</div>
+  </div>
+</body>
+</html>
